@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khánh Hoàng | Xếp Thời Khóa Biểu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua tới nội dung chính</a>
+
+  <!-- Top Bar tối giản, sắc nét chuẩn ứng dụng phần mềm -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#main-content" class="brand-link" id="brandHomeBtn" title="Khánh Hoàng — Xếp Thời Khóa Biểu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M3 9.5h18" />
+              <path d="M8.5 2.5v3M15.5 2.5v3" />
+              <rect x="6.5" y="13" width="4.5" height="3.2" rx="0.6" fill="currentColor" stroke="none" />
+              <rect x="13" y="15" width="4.5" height="3.2" rx="0.6" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-title">
+            <span class="brand-name">Khánh Hoàng</span>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <span class="brand-sub">Thời Khóa Biểu</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-header" id="loadSampleBtn" title="Nạp nhanh bộ dữ liệu TKB mẫu để dùng thử">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Dữ liệu mẫu</span>
+        </button>
+        <button type="button" class="btn btn-header" id="openManualModalBtn" title="Tự thêm lớp học hoặc lịch cá nhân">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm lớp thủ công</span>
+        </button>
+        <button type="button" class="btn btn-header btn-icon-only" id="themeToggleBtn" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="main-content">
+    <!-- Khu vực A: Workbench nhập dữ liệu & chọn học phần -->
+    <section class="panel setup-panel" aria-labelledby="setupHeading" data-enter>
+      <div class="setup-top-row">
+        <div class="setup-intro">
+          <h1 id="setupHeading" class="page-heading">Xếp lịch học</h1>
+          <p class="page-subtitle">Tải file Excel thời khóa biểu dự kiến, chọn học phần muốn đăng ký rồi kéo thả trực tiếp vào bảng hoặc chạy xếp lịch tự động.</p>
+        </div>
+        <div class="setup-quick-meta">
+          <span class="meta-tag">Xử lý cục bộ 100%</span>
+          <span class="meta-tag">Hỗ trợ .xlsx · .xls · .csv</span>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Cột trái: Upload Excel -->
+        <div class="workbench-col">
+          <label class="col-label" for="excelFileInput">1. Tải lên Thời khóa biểu dự kiến</label>
+          <div class="upload-dropzone" id="uploadDropzone" tabindex="0" role="button" aria-label="Kéo thả file Excel vào đây hoặc nhấn để chọn file">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" hidden />
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div class="upload-text">
+              Kéo thả file Excel vào đây hoặc <span class="upload-link">chọn từ máy</span>
+            </div>
+            <div class="upload-meta" id="uploadFileStatus">Chưa có file nào được nạp</div>
+          </div>
+          <div class="upload-helper-row">
+            <span class="helper-note">Chưa có file TKB?</span>
+            <button type="button" class="link-btn" id="loadSampleInlineBtn">Nạp dữ liệu mẫu HUST</button>
+            <span class="helper-divider" aria-hidden="true">/</span>
+            <button type="button" class="link-btn" id="downloadTemplateBtn">Tải file Excel mẫu (.xlsx)</button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Chọn học phần & Chương trình -->
+        <div class="workbench-col">
+          <div class="col-field-group">
+            <label class="col-label" for="courseSearchInput">2. Chọn học phần &amp; Chương trình học</label>
+            <div class="search-row">
+              <div class="search-autocomplete">
+                <input
+                  type="text"
+                  id="courseSearchInput"
+                  class="text-input"
+                  placeholder="Tìm mã hoặc tên học phần (VD: SSH1111, IT3011...)"
+                  autocomplete="off"
+                />
+                <ul class="suggestion-list" id="courseSuggestions" role="listbox" hidden></ul>
+              </div>
+              <select id="programSelect" class="select-input program-select" aria-label="Chương trình học">
+                <option value="All">Tất cả chương trình</option>
+                <option value="CT CHUẨN">CT CHUẨN</option>
+                <option value="Elitech">Elitech</option>
+                <option value="SIE">SIE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-field-group">
+            <div class="sub-label-row">
+              <span class="sub-label">Các học phần muốn đăng ký:</span>
+              <button type="button" class="link-btn link-btn-sm" id="openPasteModalBtn" title="Dán nhanh danh sách từ cổng đăng ký / Excel">
+                + Dán danh sách mã HP / mã lớp
+              </button>
+            </div>
+            <div class="selected-courses-wrap" id="selectedCoursesWrap">
+              <span class="empty-hint">Chưa chọn học phần nào (có thể dán trực tiếp danh sách vào ô tìm kiếm phía trên)</span>
+            </div>
+          </div>
+
+          <div class="setup-actions">
+            <button type="button" class="btn btn-primary" id="findClassesBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Tìm lớp</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="openAutoScheduleBtn" title="Tự động tìm các phương án xếp lịch không bị trùng giờ">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span>Xếp lịch tự động</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực B: Không gian làm việc Thời khóa biểu -->
+    <section class="workspace-section" id="workspaceSection" hidden>
+      <!-- Banner hướng dẫn kéo thả -->
+      <div class="tip-banner" role="note">
+        <svg class="icon tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span><strong>Bạn có thể kéo thả các học phần vào bảng thời khóa biểu bên dưới</strong> (Hoặc click vào thẻ học phần để xem trước các khung giờ rồi chọn)</span>
+      </div>
+
+      <!-- Thanh điều khiển & Thống kê trực tiếp -->
+      <div class="workspace-toolbar">
+        <div class="toolbar-left">
+          <label class="slider-group" for="heightSlider">
+            <span class="slider-label">Chiều cao bảng</span>
+            <input type="range" id="heightSlider" min="2" max="10" step="0.5" value="5.5" />
+            <span class="slider-val" id="heightSliderVal">5.5</span>
+          </label>
+
+          <label class="checkbox-toggle" title="Tự động thêm lớp lý thuyết kèm (Mã lớp kèm) và các buổi học khác cùng mã lớp">
+            <input type="checkbox" id="autoCompanionToggle" checked />
+            <span>Tự động thêm lớp kèm / nhiều buổi</span>
+          </label>
+
+          <label class="checkbox-toggle">
+            <input type="checkbox" id="showSundayToggle" />
+            <span>Hiện Chủ nhật</span>
+          </label>
+
+          <label class="checkbox-toggle" title="Chuyển đổi giữa thẻ màu Gradient nổi bật và Pastel dịu mắt">
+            <input type="checkbox" id="pastelStyleToggle" />
+            <span>Giao diện thẻ Pastel</span>
+          </label>
+        </div>
+
+        <div class="stats-bar" aria-live="polite">
+          <div class="stat-pill">
+            <span class="stat-label">Tổng tín chỉ</span>
+            <strong class="stat-value" id="statCredits">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Lớp đã chọn</span>
+            <strong class="stat-value" id="statClasses">0</strong>
+          </div>
+          <div class="stat-pill stat-pill-danger" id="statConflictPill" hidden>
+            <span class="stat-label">Trùng lịch</span>
+            <strong class="stat-value" id="statConflicts">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dải thẻ học phần phía trên bảng -->
+      <div class="course-strip-wrap">
+        <div class="course-strip" id="courseStrip" aria-label="Danh sách học phần để kéo thả"></div>
+      </div>
+
+      <!-- Bảng Thời Khóa Biểu tỷ lệ thời gian thực -->
+      <div class="timetable-frame" id="timetableFrame">
+        <div class="timetable-scroll">
+          <div class="timetable-grid-wrap" id="timetableGridWrap">
+            <div class="timetable-header" id="timetableHeader"></div>
+            <div class="timetable-body" id="timetableBody">
+              <div class="time-axis" id="timeAxis"></div>
+              <div class="day-columns" id="dayColumns"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung kết quả sau khi nhấn Xong -->
+      <div class="finalized-box" id="finalizedBox" hidden>
+        <div class="finalized-header">
+          <div>
+            <h2 class="finalized-title">Mã lớp đã chọn</h2>
+            <p class="finalized-note" id="finalizedSummaryNote">Đã cố định thời khóa biểu. Sao chép chuỗi mã lớp bên dưới để đăng ký nhanh.</p>
+          </div>
+          <div class="finalized-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyAllCodesBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy tất cả mã lớp</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="unlockEditBtn">Mở khóa chỉnh sửa</button>
+          </div>
+        </div>
+        <div class="finalized-codes" id="finalizedCodesText"></div>
+      </div>
+
+      <!-- Nhóm nút hành động dưới bảng -->
+      <div class="bottom-actions">
+        <div class="btn-group" role="group" aria-label="Hành động thời khóa biểu">
+          <button type="button" class="btn btn-outline" id="finishBtn" title="Cố định lịch và lấy danh sách mã lớp">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Xong</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="exportExcelBtn" title="Xuất ra file Excel (.xlsx) để lần sau xem hoặc sửa">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Xuất Excel</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="exportPngBtn" title="Tải xuống ảnh thời khóa biểu chất lượng cao (PNG)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Xuất ảnh PNG</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="exportIcsBtn" title="Xuất file lịch .ics để nhập vào Google Calendar / Apple Calendar">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Xuất lịch (.ics)</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="saveBrowserBtn" title="Lưu thời khóa biểu vào trình duyệt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Lưu trong Browser</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-outline-danger" id="clearScheduleBtn" title="Xóa toàn bộ các lớp trên bảng hiện tại">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Xóa lịch</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực C: Nhập / Khôi phục TKB đã lưu -->
+    <section class="utility-section">
+      <details class="collapsible-block" id="importDetails">
+        <summary class="collapsible-summary link-summary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Xem TKB đã Xuất file hoặc Lưu trong Browser</span>
+        </summary>
+        <div class="collapsible-body">
+          <p class="helper-note">* Nếu bạn đã xếp lịch xong và xuất ra file Excel, hãy tải file đó ở ô phía trên rồi nhấn <strong>Nhập file</strong>, hoặc khôi phục trực tiếp từ bộ nhớ trình duyệt.</p>
+          <div class="import-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="importExportedExcelBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+              <span>Nhập file đã xuất</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="restoreBrowserBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Nhập từ Lưu trữ Browser</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="openSavedManagerBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Quản lý phương án / Sao lưu JSON</span>
+            </button>
+          </div>
+          <div class="saved-plans-preview" id="savedPlansQuickList"></div>
+        </div>
+      </details>
+
+      <!-- Khu vực D: Hướng dẫn sử dụng -->
+      <details class="collapsible-block guide-block" id="guideDetails">
+        <summary class="btn btn-dark-toggle">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Hướng dẫn sử dụng</span>
+        </summary>
+        <div class="guide-card">
+          <h3>Ứng dụng Xếp Thời Khóa Biểu — Khánh Hoàng</h3>
+          <ol class="guide-steps">
+            <li><strong>Bước 1:</strong> Tải lên file Excel TKB dự kiến (<code>.xlsx</code>, <code>.xls</code> hoặc <code>.csv</code>), hoặc nhấn <strong>Dữ liệu mẫu</strong> ở góc trên để trải nghiệm ngay.</li>
+            <li><strong>Bước 2:</strong> Tìm và chọn các học phần muốn đăng ký (theo mã học phần hoặc tên môn), chọn chương trình học phù hợp.</li>
+            <li><strong>Bước 3:</strong> Nhấn <strong>Tìm lớp</strong> (hoặc dùng <strong>Xếp lịch tự động</strong> để hệ thống tìm sẵn các phương án không trùng giờ).</li>
+            <li><strong>Bước 4:</strong> Kéo thả hoặc click vào từng thẻ học phần để xem các khung giờ gợi ý màu xanh trên bảng, sau đó click vào khung giờ muốn học để thêm vào lịch.</li>
+            <li><strong>Bước 5:</strong> Nhấn <strong>Xong</strong> để lấy chuỗi mã lớp copy đi đăng ký, <strong>Xuất Excel</strong>, <strong>Xuất ảnh PNG</strong> hoặc <strong>Lưu trong Browser</strong> để so sánh nhiều phương án.</li>
+          </ol>
+          <div class="guide-tips">
+            <h4>Mẹo thao tác nhanh</h4>
+            <ul>
+              <li>Click trực tiếp vào <strong>Mã lớp</strong> trên thẻ lớp để copy nhanh mã lớp vào clipboard.</li>
+              <li>Di chuột vào thẻ lớp để <strong>đổi màu sắc</strong> (biểu tượng ống nhỏ giọt góc dưới trái) hoặc <strong>dịch trái / phải</strong> (<code>← ⊙ →</code> góc dưới phải) khi hai lớp học xen kẽ tuần chồng lên nhau.</li>
+              <li>Click vào tên học phần trên thẻ lớp hoặc biểu tượng <strong>i</strong> trong danh sách lớp để xem toàn bộ thông tin chi tiết từ file Excel.</li>
+              <li>Dùng nút mũi tên <strong>&gt;</strong> cố định ở mép trái màn hình để mở ngăn kéo <strong>Chọn Học phần</strong> khi đang cuộn sâu xuống bảng lịch.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Nút cố định mép trái mở Ngăn kéo Chọn Học phần -->
+  <button type="button" class="drawer-edge-trigger" id="drawerTriggerBtn" title="Chọn Học phần" aria-label="Mở ngăn kéo Chọn Học phần" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- Ngăn kéo trượt bên trái: Chọn Học phần -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer" id="courseDrawer" aria-label="Chọn Học phần" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Chọn Học phần</h2>
+      <button type="button" class="btn-icon-close" id="closeDrawerBtn" aria-label="Đóng ngăn kéo">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="drawer-hint">Click hoặc kéo thẻ môn học vào bảng thời khóa biểu.</p>
+    <div class="drawer-list" id="drawerCourseList"></div>
+  </aside>
+
+  <!-- Popover chọn màu cho thẻ lớp -->
+  <div class="color-popover" id="colorPopover" hidden role="dialog" aria-label="Chọn màu thẻ lớp">
+    <div class="color-popover-title">Chọn màu lớp học</div>
+    <div class="color-swatches" id="colorSwatches"></div>
+    <div class="color-custom-row">
+      <input type="color" id="customColorInput" value="#0ea5e9" aria-label="Màu tùy chọn" />
+      <button type="button" class="btn btn-secondary btn-xs" id="resetColorBtn">Mặc định</button>
+      <button type="button" class="btn btn-primary btn-xs" id="applyColorBtn">Áp dụng</button>
+    </div>
+  </div>
+
+  <!-- Modal 1: Chọn lớp khi trùng khung giờ -->
+  <div class="modal-overlay" id="conflictModal" hidden role="dialog" aria-modal="true" aria-labelledby="conflictModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="conflictModalTitle">Thời gian bạn chọn có nhiều lớp trùng, hãy chọn 1 lớp bên dưới</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="conflictModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mã lớp</th>
+                <th>Mã lớp kèm</th>
+                <th>Loại lớp</th>
+                <th>Tên HP</th>
+                <th>Thứ / Giờ</th>
+                <th>Phòng</th>
+                <th>Tuần</th>
+                <th>Sĩ số</th>
+                <th>Ghi chú</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="conflictModalTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="conflictModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Chi tiết toàn bộ trường dữ liệu lớp học -->
+  <div class="modal-overlay" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="detailModalTitle">Chi tiết lớp học</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="detailModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <dl class="detail-grid" id="detailModalGrid"></dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="detailModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Thêm lớp thủ công -->
+  <div class="modal-overlay" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="manualModalTitle">Thêm lớp học thủ công</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="manualModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="manualClassForm" class="modal-body">
+        <div class="manual-form-grid">
+          <label class="field">
+            <span>Mã học phần *</span>
+            <input type="text" name="maHP" class="text-input" placeholder="VD: IT3011" required />
+          </label>
+          <label class="field">
+            <span>Tên học phần *</span>
+            <input type="text" name="tenHP" class="text-input" placeholder="VD: Cấu trúc dữ liệu và thuật toán" required />
+          </label>
+          <label class="field">
+            <span>Mã lớp</span>
+            <input type="text" name="maLop" class="text-input" placeholder="VD: 150101" />
+          </label>
+          <label class="field">
+            <span>Loại lớp</span>
+            <select name="loaiLop" class="select-input">
+              <option value="LT+BT">LT+BT</option>
+              <option value="LT">LT</option>
+              <option value="BT">BT</option>
+              <option value="TN">TN</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Thứ *</span>
+            <select name="thu" class="select-input" required>
+              <option value="2">Thứ 2</option>
+              <option value="3">Thứ 3</option>
+              <option value="4">Thứ 4</option>
+              <option value="5">Thứ 5</option>
+              <option value="6">Thứ 6</option>
+              <option value="7">Thứ 7</option>
+              <option value="8">Chủ nhật</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Số tín chỉ</span>
+            <input type="number" name="tinChi" class="text-input" min="0" max="15" step="0.5" value="3" />
+          </label>
+          <label class="field">
+            <span>Giờ bắt đầu *</span>
+            <input type="time" name="startTime" class="text-input" value="06:45" required />
+          </label>
+          <label class="field">
+            <span>Giờ kết thúc *</span>
+            <input type="time" name="endTime" class="text-input" value="08:15" required />
+          </label>
+          <label class="field">
+            <span>Phòng học</span>
+            <input type="text" name="phong" class="text-input" placeholder="VD: D9-201" />
+          </label>
+          <label class="field">
+            <span>Tuần học</span>
+            <input type="text" name="tuan" class="text-input" placeholder="VD: 2-18 hoặc 3,5,7,9" value="2-18" />
+          </label>
+          <label class="field field-full">
+            <span>Ghi chú / Giảng viên</span>
+            <input type="text" name="ghiChu" class="text-input" placeholder="VD: TS. Nguyễn Văn A" />
+          </label>
+        </div>
+        <div class="modal-footer modal-footer-inline">
+          <button type="button" class="btn btn-secondary" data-close-modal="manualModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Thêm vào thời khóa biểu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Xếp lịch tự động -->
+  <div class="modal-overlay" id="autoModal" hidden role="dialog" aria-modal="true" aria-labelledby="autoModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="autoModalTitle">Xếp lịch tự động không trùng giờ</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="autoModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="auto-section-title">Chọn buổi muốn nghỉ (Sáng / Chiều theo từng ngày)</div>
+        <div class="session-off-grid" id="sessionOffGrid">
+          <div class="session-grid-corner">Buổi \ Thứ</div>
+          <div class="session-grid-day">Thứ 2</div>
+          <div class="session-grid-day">Thứ 3</div>
+          <div class="session-grid-day">Thứ 4</div>
+          <div class="session-grid-day">Thứ 5</div>
+          <div class="session-grid-day">Thứ 6</div>
+          <div class="session-grid-day">Thứ 7</div>
+          <div class="session-grid-day">CN</div>
+
+          <div class="session-grid-label">Nghỉ Sáng</div>
+          <label class="session-cell"><input type="checkbox" data-off-day="2" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="3" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="4" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="5" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="6" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="7" data-off-period="morning" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="8" data-off-period="morning" checked /></label>
+
+          <div class="session-grid-label">Nghỉ Chiều</div>
+          <label class="session-cell"><input type="checkbox" data-off-day="2" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="3" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="4" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="5" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="6" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="7" data-off-period="afternoon" /></label>
+          <label class="session-cell"><input type="checkbox" data-off-day="8" data-off-period="afternoon" checked /></label>
+        </div>
+
+        <div class="auto-prefs">
+          <label class="checkbox-toggle">
+            <input type="checkbox" id="prefNoEarlyMorning" />
+            <span>Tránh kíp 1 sáng sớm (&lt; 08:00)</span>
+          </label>
+          <label class="checkbox-toggle" title="Cho phép 2 môn khác nhau học cùng khung giờ nếu tuần học không giao nhau (VD: tuần chẵn / tuần lẻ)">
+            <input type="checkbox" id="prefAllowAltWeeks" checked />
+            <span>Cho phép học xen kẽ tuần</span>
+          </label>
+          <label class="checkbox-toggle" title="Loại bỏ phương án có 2 lớp học sát giờ nhau (0 phút nghỉ giữa giờ)">
+            <input type="checkbox" id="prefNoBackToBack" />
+            <span>Tránh 2 lớp sát giờ nhau</span>
+          </label>
+          <label class="checkbox-toggle">
+            <input type="checkbox" id="prefMinDays" checked />
+            <span>Ưu tiên ít ngày đi học nhất</span>
+          </label>
+          <label class="checkbox-toggle" title="Giữ nguyên các lớp bạn đã xếp trên bảng và chỉ tự động xếp các môn còn thiếu">
+            <input type="checkbox" id="prefKeepPinned" />
+            <span>Giữ lớp đã đặt trên bảng</span>
+          </label>
+          <label class="auto-limit-wrap">
+            <span>Giới hạn kết quả:</span>
+            <select id="autoLimitSelect" class="select-input select-inline">
+              <option value="20">20 phương án</option>
+              <option value="50" selected>50 phương án</option>
+              <option value="200">200 phương án</option>
+              <option value="500">500 phương án</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="runAutoScheduleBtn">Tìm phương án</button>
+        </div>
+        <div class="auto-status" id="autoStatusText">Nhấn "Tìm phương án" để tìm các tổ hợp lớp hợp lệ cho các học phần đã chọn.</div>
+        <div class="auto-results" id="autoResultsList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="autoModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Quản lý bản lưu & Sao lưu JSON -->
+  <div class="modal-overlay" id="savedModal" hidden role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="savedModalTitle">Quản lý phương án đã lưu &amp; Sao lưu</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="savedModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="save-slot-form">
+          <input type="text" id="planNameInput" class="text-input" placeholder="Đặt tên phương án (VD: Phương án 1 - Nghỉ Thứ 7)" />
+          <button type="button" class="btn btn-primary btn-sm" id="saveNamedPlanBtn">Lưu phương án</button>
+        </div>
+        <div class="saved-slots-list" id="savedSlotsList"></div>
+        <hr class="modal-divider" />
+        <div class="json-transfer-box">
+          <label class="field">
+            <span>Sao lưu / Chuyển dữ liệu giữa các trình duyệt (JSON)</span>
+            <textarea id="jsonBackupTextarea" class="textarea-input" rows="4" placeholder="Dán chuỗi JSON sao lưu vào đây để khôi phục, hoặc nhấn Copy JSON để sao lưu..."></textarea>
+          </label>
+          <div class="json-transfer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBackupBtn">Xuất &amp; Copy JSON hiện tại</button>
+            <button type="button" class="btn btn-primary btn-sm" id="importJsonBackupBtn">Khôi phục từ JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="savedModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Dán nhanh danh sách Mã HP / Mã lớp -->
+  <div class="modal-overlay" id="pasteModal" hidden role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 id="pasteModalTitle">Dán danh sách Học phần hoặc Mã lớp</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="pasteModal" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="helper-note paste-helper">Dán trực tiếp bảng copy từ cổng đăng ký (QLDT / CTT), Excel hoặc danh sách mã cách nhau bởi dấu phẩy / xuống dòng. Hệ thống sẽ tự động tách <strong>Mã HP</strong> (VD: <code>ME3060</code>, <code>MSE2024</code>) và <strong>Mã lớp</strong> (VD: <code>164365</code>).</p>
+        <textarea
+          id="pasteInputTextarea"
+          class="textarea-input paste-textarea"
+          rows="7"
+          placeholder="Ví dụ:&#10;ME3060&#9;Nguyên lý máy&#9;10/1/2026&#9;Thành công&#9;3&#10;MS3405&#9;Thí nghiệm chế khuôn&#9;10/1/2026&#9;Thành công&#9;1&#10;SSH1131&#9;Chủ nghĩa xã hội khoa học"
+        ></textarea>
+        <div class="paste-preview-wrap" id="pastePreviewWrap" hidden>
+          <div class="paste-preview-head" id="pastePreviewSummary"></div>
+          <div class="paste-preview-chips" id="pastePreviewList"></div>
+        </div>
+        <label class="checkbox-toggle paste-autoplace-toggle" id="pastePlaceClassWrap" hidden>
+          <input type="checkbox" id="pastePlaceClassesCheck" checked />
+          <span>Tự động đặt các Mã lớp nhận diện được lên Thời khóa biểu</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="pasteModal">Hủy</button>
+        <button type="button" class="btn btn-primary" id="applyPasteBtn">Thêm vào danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vùng hiển thị thông báo Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Khánh Hoàng</strong> — Công cụ xếp Thời khóa biểu trực quan
+      </div>
+      <div class="footer-meta">
+        Xử lý hoàn toàn trên trình duyệt của bạn · Hỗ trợ file Excel (.xlsx), xuất ảnh PNG, tự động xếp lịch
+      </div>
+    </div>
+  </footer>
+
+  <!-- SheetJS cục bộ -->
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
