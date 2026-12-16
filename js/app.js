@@ -11,7 +11,7 @@
   const STORAGE_KEY_LEGACY = 'timeTable';
   const STORAGE_KEY_PLANS = 'khanhHoang_savedPlans';
   const STORAGE_KEY_THEME = 'khanhHoang_theme';
-  const STORAGE_KEY_CARD_STYLE = 'khanhHoang_cardStyle_v2';
+  const STORAGE_KEY_CARD_STYLE = 'khanhHoang_cardStyle';
 
   // Ánh xạ tiết học chuẩn -> phút trong ngày (dùng khi file Excel chỉ có BĐ / KT)
   const PERIOD_START_MIN = {
@@ -62,26 +62,6 @@
     17 * 60 + 30
   ];
 
-  const COURSE_EVENT_PALETTES = [
-    { lightBg: '#e8f1ff', lightBorder: 'rgba(15,98,254,0.24)', lightAccent: '#0f62fe', lightInk: '#0a2558', darkBg: 'rgba(69,137,255,0.16)', darkBorder: 'rgba(120,169,255,0.35)', darkAccent: '#60a5fa', darkInk: '#dbeafe' },
-    { lightBg: '#e6f7ef', lightBorder: 'rgba(21,128,61,0.24)', lightAccent: '#15803d', lightInk: '#0c3b1e', darkBg: 'rgba(34,197,94,0.16)', darkBorder: 'rgba(74,222,128,0.35)', darkAccent: '#4ade80', darkInk: '#dcfce7' },
-    { lightBg: '#fff3e0', lightBorder: 'rgba(217,119,6,0.25)', lightAccent: '#d97706', lightInk: '#5c2d06', darkBg: 'rgba(245,158,11,0.17)', darkBorder: 'rgba(251,191,36,0.35)', darkAccent: '#fbbf24', darkInk: '#fef3c7' },
-    { lightBg: '#ffe9ef', lightBorder: 'rgba(225,29,72,0.24)', lightAccent: '#e11d48', lightInk: '#5f0b1e', darkBg: 'rgba(244,63,94,0.17)', darkBorder: 'rgba(251,113,133,0.35)', darkAccent: '#fb7185', darkInk: '#ffe4e6' },
-    { lightBg: '#e3f6f8', lightBorder: 'rgba(13,148,136,0.24)', lightAccent: '#0d9488', lightInk: '#0b3e3a', darkBg: 'rgba(20,184,166,0.16)', darkBorder: 'rgba(45,212,191,0.35)', darkAccent: '#2dd4bf', darkInk: '#ccfbf1' },
-    { lightBg: '#eef2ff', lightBorder: 'rgba(59,130,246,0.25)', lightAccent: '#2563eb', lightInk: '#172554', darkBg: 'rgba(59,130,246,0.17)', darkBorder: 'rgba(96,165,250,0.35)', darkAccent: '#60a5fa', darkInk: '#dbeafe' },
-    { lightBg: '#fef2e8', lightBorder: 'rgba(234,88,12,0.25)', lightAccent: '#ea580c', lightInk: '#632106', darkBg: 'rgba(249,115,22,0.17)', darkBorder: 'rgba(251,146,60,0.35)', darkAccent: '#fb923c', darkInk: '#ffedd5' },
-    { lightBg: '#eef5ea', lightBorder: 'rgba(77,124,15,0.25)', lightAccent: '#4d7c0f', lightInk: '#253c07', darkBg: 'rgba(132,204,22,0.16)', darkBorder: 'rgba(163,230,53,0.35)', darkAccent: '#a3e635', darkInk: '#ecfccb' }
-  ];
-
-  function getCourseEventPalette(maHP) {
-    let hash = 0;
-    const s = String(maHP || '');
-    for (let i = 0; i < s.length; i++) {
-      hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
-    }
-    return COURSE_EVENT_PALETTES[hash % COURSE_EVENT_PALETTES.length];
-  }
-
   const COLOR_PRESETS = [
     { name: 'Cyan Ngọc (Mặc định)', gradient: 'linear-gradient(135deg, #38bdf8, #10b981)', hex: '#0ea5e9' },
     { name: 'Xanh Dương', gradient: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', hex: '#2563eb' },
@@ -105,7 +85,7 @@
     pastedCourseMeta: new Map(), // maHP -> { tenHP, credits } bóc từ văn bản dán
     selectedCourseCodes: [], // Danh sách Mã HP muốn đăng ký
     programFilter: 'All',
-    activeWorkspace: true,
+    activeWorkspace: false,
     previewCourseCode: null, // Mã HP đang hiển thị khung giờ gợi ý màu xanh
     expandedCourses: new Set(),
     scheduledItems: [],      // Danh sách lớp đã đặt lên bảng
@@ -593,7 +573,7 @@
     state.lastUploadedFileName = sourceLabel;
     rebuildCoursesIndex();
 
-    dom.uploadFileStatus.innerHTML = `<span class="dataset-dot" aria-hidden="true"></span><span>${escapeHtml(sourceLabel)} · ${records.length.toLocaleString('vi-VN')} buổi · ${state.coursesMap.size.toLocaleString('vi-VN')} HP</span>`;
+    dom.uploadFileStatus.textContent = `Đã nạp: ${sourceLabel} (${records.length} buổi học · ${state.coursesMap.size} học phần)`;
     dom.uploadFileStatus.classList.add('is-loaded');
 
     if (!options.silent) {
@@ -1305,18 +1285,11 @@
       const isConflict = conflictedUids.has(item.uid);
 
       const card = document.createElement('article');
-      card.className = `class-card${isConflict ? ' is-conflict' : ''}${state.isFinalized ? ' is-locked' : ''}${item.color ? ' is-custom-color' : ''}`;
+      card.className = `class-card${isConflict ? ' is-conflict' : ''}${state.isFinalized ? ' is-locked' : ''}`;
       card.style.top = `${top}px`;
       card.style.height = `${height}px`;
       if (item.color) {
         card.style.background = item.color;
-      } else {
-        const pal = getCourseEventPalette(item.maHP);
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        card.style.setProperty('--ev-bg', isDark ? pal.darkBg : pal.lightBg);
-        card.style.setProperty('--ev-border', isDark ? pal.darkBorder : pal.lightBorder);
-        card.style.setProperty('--ev-accent', isDark ? pal.darkAccent : pal.lightAccent);
-        card.style.setProperty('--ev-ink', isDark ? pal.darkInk : pal.lightInk);
       }
       if (item.nudge) {
         card.style.transform = `translateX(${item.nudge}%)`;
@@ -2315,7 +2288,6 @@
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem(STORAGE_KEY_THEME, next);
-    renderTimetableGrid();
   }
 
   // =========================================================================
