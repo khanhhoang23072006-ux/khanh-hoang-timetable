@@ -2627,7 +2627,7 @@
       if (!res.ok) return;
       const aoa = await res.json();
       if (Array.isArray(aoa) && aoa.length >= 2) {
-        loadDatasetFromAOA(aoa, 'TKB Kỳ 20262 (04/12/2026)', { silent: true });
+        loadDatasetFromAOA(aoa, 'TKB Kỳ 20262 (18/12/2026)', { silent: true });
         if (state.activeWorkspace) renderCourseCardsAndDrawer();
       }
     } catch {
